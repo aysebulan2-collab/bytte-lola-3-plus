@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s);
 const historyKey="bytte-lola-history-v1", settingsKey="bytte-lola-settings-v2";
-const DEFAULT_API_URL="https://abs-forecast-tiger-executives.trycloudflare.com";
+const DEFAULT_API_URL="https://keep-buying-surveys-barry.trycloudflare.com";
 let chats=JSON.parse(localStorage.getItem(historyKey)||"[]"), currentId=null, settings=JSON.parse(localStorage.getItem(settingsKey)||"{}");
 const messages=$("#messages"), welcome=$("#welcome"), input=$("#messageInput");
 
