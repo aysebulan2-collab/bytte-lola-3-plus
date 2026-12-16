@@ -20,7 +20,7 @@
     <div class="sidebar-bottom"><div class="profile-avatar">B</div><div class="profile-copy"><strong>Bytte Lola 3+</strong><small>Kişisel asistanın</small></div><button class="icon-btn" id="settingsBtn" aria-label="Ayarlar">⚙</button></div>
   </aside>
   <main class="main">
-    <header class="topbar"><button class="icon-btn menu-btn" id="openSidebar" aria-label="Menüyü aç">☰</button><div class="topbar-label">Sohbet</div><div class="topbar-right"><span class="status-dot"></span><span>Önizleme</span></div></header>
+    <header class="topbar"><button class="icon-btn menu-btn" id="openSidebar" aria-label="Menüyü aç">☰</button><div class="topbar-label">Sohbet</div><div class="topbar-right"><span class="status-dot"></span><span>Gemma 3 27B API</span></div></header>
     <section class="chat-area" id="chatArea">
       <div class="welcome" id="welcome">
         <div class="welcome-symbol"><span>✳</span></div><div class="eyebrow">BYTTE LOLA 3+ İLE TANIŞ</div>
@@ -31,13 +31,13 @@
           <button class="suggestion" data-prompt="Bugün öğrenebileceğim ilginç bir bilgi anlat."><span>⌘</span><b>Bir şey öğren</b><small>Merak ettiğin konular</small></button>
           <button class="suggestion" data-prompt="Bir haftalık verimli çalışma planı hazırla."><span>▤</span><b>Plan oluştur</b><small>Gününü düzenle</small></button>
         </div>
-        <div class="demo-note"><span class="sparkle">✧</span> Şu an arayüz önizleme modunda. Güvenli model bağlantısı hazırlandığında Ayarlar bölümüne arka uç adresi eklenecek.</div>
+        <div class="demo-note"><span class="sparkle">✧</span> Gemma 3 27B bağlantısı ayarlı. Sohbet için Kaggle model sunucusu ve Cloudflare tüneli açık olmalı.</div>
       </div>
       <div class="messages" id="messages"></div>
     </section>
     <footer class="composer-wrap"><form class="composer" id="chatForm"><textarea id="messageInput" rows="1" placeholder="Bytte Lola'ya bir şey sor..." aria-label="Mesajını yaz"></textarea><div class="composer-bottom"><div class="composer-hint"><span class="tiny-spark">✧</span> Bytte Lola 3+ hata yapabilir. Önemli bilgileri doğrula.</div><button class="send-btn" type="submit" aria-label="Gönder">↑</button></div></form><div class="footer-caption">Bytte Lola 3+ · Senin fikir ortağın</div></footer>
   </main>
 </div>
-<div class="modal-backdrop" id="settingsModal"><section class="modal"><div class="modal-head"><div><span class="eyebrow">BAĞLANTI</span><h2>Yapay zekâ ayarları</h2></div><button class="icon-btn" id="closeSettings">×</button></div><p>Güvenli arka uç sunucunun OpenAI uyumlu sohbet adresini gir. Bu alan boşsa site önizleme yanıtları gösterir.</p><label for="apiUrl">Arka uç API adresi</label><input id="apiUrl" placeholder="https://sunucun.example.com/v1/chat/completions"><label for="modelName">Model adı</label><input id="modelName" value="gemma3:27b" placeholder="gemma3:27b"><div class="security-note">Güvenlik: API anahtarı bu web sitesinde saklanmaz. Gizli anahtarlar yalnızca arka uç sunucuda tutulmalıdır. Kaggle notebook adresi kalıcı sunucu değildir.</div><div class="modal-actions"><button class="secondary-btn" id="cancelSettings">İptal</button><button class="primary-btn" id="saveSettings">Kaydet</button></div></section></div>
+<div class="modal-backdrop" id="settingsModal"><section class="modal"><div class="modal-head"><div><span class="eyebrow">BAĞLANTI</span><h2>Yapay zekâ ayarları</h2></div><button class="icon-btn" id="closeSettings">×</button></div><p>Gemma 3 27B sohbet API adresi hazır olarak girilmiştir. Kaggle oturumu ve Cloudflare tüneli açıkken kullanabilirsin.</p><label for="apiUrl">Arka uç API adresi</label><input id="apiUrl" placeholder="https://...trycloudflare.com"><label for="modelName">Model adı</label><input id="modelName" value="gemma3:27b" placeholder="gemma3:27b"><div class="security-note">Güvenlik ve süreklilik: Bu adres geçici Cloudflare tünelidir. Kaggle oturumu veya tünel kapanırsa sohbet durur; tünel adresi değişirse bu alandan güncelle. Cloudflare e-posta doğrulamasını aynı tarayıcıda tamamla.</div><div class="modal-actions"><button class="secondary-btn" id="cancelSettings">İptal</button><button class="primary-btn" id="saveSettings">Kaydet</button></div></section></div>
 <script src="app.js"></script>
 </body></html>
