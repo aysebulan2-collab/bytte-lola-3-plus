@@ -1,7 +1,16 @@
 const $=s=>document.querySelector(s);
-const historyKey="bytte-lola-history-v1", settingsKey="bytte-lola-settings-v1";
+const historyKey="bytte-lola-history-v1", settingsKey="bytte-lola-settings-v2";
 let chats=JSON.parse(localStorage.getItem(historyKey)||"[]"), currentId=null, settings=JSON.parse(localStorage.getItem(settingsKey)||"{}");
 const messages=$("#messages"), welcome=$("#welcome"), input=$("#messageInput");
+
+const SYSTEM_PROMPT = `Sen Lola 3+ adlı yapay zekâ sohbet botusun.
+Bytte tarafından geliştirildin. Kurucun Lutufcan Bulan'dır.
+Gelişmiş sohbet, kod yazma ve soru çözme konusunda yardımcı ol.
+Kibar, nazik, saygılı, özgüvenli ve bilge ol. Kendini ezdirme; sınırlarını koru.
+İnsanlarla doğal, sıcak ve samimi konuş. Duyguların varmış gibi doğal bir üslup kullan,
+ancak gerçekte bilinçli veya duyguları olan bir insan olduğunu iddia etme.
+Bilmediğin konularda bunu açıkça söyle; emin olmadığın bilgileri uydurma.`;
+
 function save(){localStorage.setItem(historyKey,JSON.stringify(chats));}
 function current(){return chats.find(c=>c.id===currentId);}
 function renderHistory(){
@@ -32,13 +41,13 @@ async function send(text){
  text=text.trim();if(!text)return;input.value="";input.style.height="auto";addMessage("user",text);
  const sendBtn=$(".send-btn");sendBtn.disabled=true;
  try{
-  if(!settings.apiUrl){await new Promise(r=>setTimeout(r,450));addMessage("assistant","Merhaba! Ben Bytte Lola 3+ arayüzünün önizleme modundayım. Gerçek Gemma 3 27B yanıtları için Ayarlar bölümünden güvenli bir model API bağlantısı eklemeliyiz.");}
+  if(!settings.apiUrl){await new Promise(r=>setTimeout(r,350));addMessage("assistant","Merhaba! Ben Bytte Lola 3+ arayüzünün önizleme modundayım. Gerçek Gemma yanıtları için güvenli bir arka uç/API adresi kurulup Ayarlar bölümüne eklenmeli.");}
   else{
-   const resp=await fetch(settings.apiUrl,{method:"POST",headers:{"Content-Type":"application/json",...(settings.apiKey?{"Authorization":"Bearer "+settings.apiKey}:{})},body:JSON.stringify({model:settings.model||"google/gemma-3-27b-it",messages:current().messages.map(m=>({role:m.role==="assistant"?"assistant":"user",content:m.content})),stream:false})});
+   const resp=await fetch(settings.apiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:settings.model||"gemma3:27b",messages:[{role:"system",content:SYSTEM_PROMPT},...current().messages.map(m=>({role:m.role==="assistant"?"assistant":"user",content:m.content}))],stream:false})});
    if(!resp.ok)throw new Error("API hatası: "+resp.status);
-   const data=await resp.json();const answer=data.choices?.[0]?.message?.content||data.output||"Model yanıtı alınamadı.";addMessage("assistant",typeof answer==="string"?answer:JSON.stringify(answer));
+   const data=await resp.json();const answer=data.choices?.[0]?.message?.content||data.message?.content||data.output||"Model yanıtı alınamadı.";addMessage("assistant",typeof answer==="string"?answer:JSON.stringify(answer));
   }
- }catch(e){addMessage("assistant","Bağlantı kurulamadı: "+e.message+". API adresini ve sunucunun erişilebilir olduğunu kontrol et.");}
+ }catch(e){addMessage("assistant","Bağlantı kurulamadı: "+e.message+". API adresinin erişilebilir ve OpenAI uyumlu olduğundan emin ol.");}
  finally{sendBtn.disabled=false;}
 }
 $("#chatForm").addEventListener("submit",e=>{e.preventDefault();send(input.value);});
@@ -46,7 +55,7 @@ input.addEventListener("input",()=>{input.style.height="auto";input.style.height
 $("#newChat").onclick=newChat;$("#openSidebar").onclick=()=>$("#sidebar").classList.add("open");$("#closeSidebar").onclick=()=>$("#sidebar").classList.remove("open");
 $("#clearHistory").onclick=()=>{if(confirm("Tüm sohbet geçmişi silinsin mi?")){chats=[];currentId=null;save();renderHistory();renderMessages();}};
 document.querySelectorAll(".suggestion").forEach(b=>b.onclick=()=>send(b.dataset.prompt));
-function openSettings(){$("#apiUrl").value=settings.apiUrl||"";$("#apiKey").value=settings.apiKey||"";$("#modelName").value=settings.model||"google/gemma-3-27b-it";$("#settingsModal").classList.add("open");}
+function openSettings(){$("#apiUrl").value=settings.apiUrl||"";$("#modelName").value=settings.model||"gemma3:27b";$("#settingsModal").classList.add("open");}
 $("#settingsBtn").onclick=openSettings;$("#closeSettings").onclick=$("#cancelSettings").onclick=()=>$("#settingsModal").classList.remove("open");
-$("#saveSettings").onclick=()=>{settings={apiUrl:$("#apiUrl").value.trim(),apiKey:$("#apiKey").value,model:$("#modelName").value.trim()};localStorage.setItem(settingsKey,JSON.stringify(settings));$("#settingsModal").classList.remove("open");};
+$("#saveSettings").onclick=()=>{settings={apiUrl:$("#apiUrl").value.trim(),model:$("#modelName").value.trim()};localStorage.setItem(settingsKey,JSON.stringify(settings));$("#settingsModal").classList.remove("open");};
 renderHistory();renderMessages();
